@@ -1,0 +1,161 @@
+import UIKit
+import SwiftUI
+
+class SkillsViewController: UIViewController {
+
+    let scrollView = UIScrollView()
+    let contentView = UIView()
+
+    let searchBar: UISearchBar = {
+        let searchBar = UISearchBar()
+        searchBar.placeholder = "Search"
+        return searchBar
+    }()
+
+    let skillsLabel: UILabel = {
+        let label = UILabel()
+        label.text = "Your skills"
+        label.font = UIFont.boldSystemFont(ofSize: 24)
+        return label
+    }()
+
+    let skillCardView: UIView = {
+        let view = UIView()
+        view.backgroundColor = .systemGray5
+        view.layer.cornerRadius = 10
+        view.layer.masksToBounds = true
+
+        let titleLabel = UILabel()
+        titleLabel.text = "Rent & Mortgages"
+        titleLabel.font = UIFont.boldSystemFont(ofSize: 18)
+        titleLabel.translatesAutoresizingMaskIntoConstraints = false
+
+        let progressView = UIProgressView(progressViewStyle: .default)
+        progressView.setProgress(0.28, animated: false)
+        progressView.translatesAutoresizingMaskIntoConstraints = false
+
+        let bonusLabel = UILabel()
+        bonusLabel.text = "1000 BONUS"
+        bonusLabel.font = UIFont.systemFont(ofSize: 14)
+        bonusLabel.translatesAutoresizingMaskIntoConstraints = false
+
+        view.addSubview(titleLabel)
+        view.addSubview(progressView)
+        view.addSubview(bonusLabel)
+
+        NSLayoutConstraint.activate([
+            titleLabel.topAnchor.constraint(equalTo: view.topAnchor, constant: 10),
+            titleLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 10),
+            progressView.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 10),
+            progressView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 10),
+            progressView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -10),
+            bonusLabel.topAnchor.constraint(equalTo: progressView.bottomAnchor, constant: 10),
+            bonusLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 10),
+            bonusLabel.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -10)
+        ])
+
+        return view
+    }()
+
+    let recommendedLabel: UILabel = {
+        let label = UILabel()
+        label.text = "Recommended"
+        label.font = UIFont.boldSystemFont(ofSize: 24)
+        return label
+    }()
+
+    let recommendedStackView: UIStackView = {
+        let stackView = UIStackView()
+        stackView.axis = .vertical
+        stackView.distribution = .equalSpacing
+        stackView.spacing = 10
+
+        let recommended1 = createRecommendedView(title: "Get Insured")
+        let recommended2 = createRecommendedView(title: "Get Health Insurance")
+
+        stackView.addArrangedSubview(recommended1)
+        stackView.addArrangedSubview(recommended2)
+
+        return stackView
+    }()
+
+    static func createRecommendedView(title: String) -> UIView {
+        let view = UIView()
+        view.backgroundColor = .systemGray5
+        view.layer.cornerRadius = 10
+        view.layer.masksToBounds = true
+
+        let titleLabel = UILabel()
+        titleLabel.text = title
+        titleLabel.font = UIFont.boldSystemFont(ofSize: 18)
+        titleLabel.translatesAutoresizingMaskIntoConstraints = false
+
+        view.addSubview(titleLabel)
+
+        NSLayoutConstraint.activate([
+            titleLabel.topAnchor.constraint(equalTo: view.topAnchor, constant: 10),
+            titleLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 10),
+            titleLabel.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -10)
+        ])
+
+        return view
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .white
+
+        setupViews()
+    }
+
+    func setupViews() {
+        scrollView.translatesAutoresizingMaskIntoConstraints = false
+        contentView.translatesAutoresizingMaskIntoConstraints = false
+        searchBar.translatesAutoresizingMaskIntoConstraints = false
+        skillsLabel.translatesAutoresizingMaskIntoConstraints = false
+        skillCardView.translatesAutoresizingMaskIntoConstraints = false
+        recommendedLabel.translatesAutoresizingMaskIntoConstraints = false
+        recommendedStackView.translatesAutoresizingMaskIntoConstraints = false
+
+        view.addSubview(scrollView)
+        scrollView.addSubview(contentView)
+        contentView.addSubview(searchBar)
+        contentView.addSubview(skillsLabel)
+        contentView.addSubview(skillCardView)
+        contentView.addSubview(recommendedLabel)
+        contentView.addSubview(recommendedStackView)
+
+        NSLayoutConstraint.activate([
+            scrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+
+            contentView.topAnchor.constraint(equalTo: scrollView.topAnchor),
+            contentView.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor),
+            contentView.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor),
+            contentView.bottomAnchor.constraint(equalTo: scrollView.bottomAnchor),
+            contentView.widthAnchor.constraint(equalTo: scrollView.widthAnchor),
+
+            searchBar.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 20),
+            searchBar.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
+            searchBar.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
+
+            skillsLabel.topAnchor.constraint(equalTo: searchBar.bottomAnchor, constant: 20),
+            skillsLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
+
+            skillCardView.topAnchor.constraint(equalTo: skillsLabel.bottomAnchor, constant: 20),
+            skillCardView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
+            skillCardView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
+            skillCardView.heightAnchor.constraint(equalToConstant: 100),
+
+            recommendedLabel.topAnchor.constraint(equalTo: skillCardView.bottomAnchor, constant: 30),
+            recommendedLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
+
+            recommendedStackView.topAnchor.constraint(equalTo: recommendedLabel.bottomAnchor, constant: 20),
+            recommendedStackView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
+            recommendedStackView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
+            recommendedStackView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -20)
+        ])
+    }
+}
